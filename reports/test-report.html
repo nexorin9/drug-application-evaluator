@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新药进院申请评估报告 - 替格瑞洛</title>
+  <style>
+    
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #333;
+        background: #f5f5f5;
+        padding: 20px;
+      }
+      .report-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+        padding: 30px;
+      }
+      .header h1 {
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+      .header .drug-name {
+        font-size: 20px;
+        margin-bottom: 5px;
+      }
+      .header .drug-brand {
+        font-size: 16px;
+        opacity: 0.9;
+      }
+      .header .meta {
+        margin-top: 15px;
+        font-size: 13px;
+        opacity: 0.85;
+      }
+      .section {
+        padding: 25px 30px;
+        border-bottom: 1px solid #eee;
+      }
+      .section:last-child {
+        border-bottom: none;
+      }
+      .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #667eea;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #667eea;
+      }
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .info-item {
+        display: flex;
+        padding: 8px 12px;
+        background: #f8f9fa;
+        border-radius: 6px;
+      }
+      .info-item .label {
+        color: #666;
+        min-width: 100px;
+      }
+      .info-item .value {
+        font-weight: 500;
+        color: #333;
+      }
+      .score-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 30px;
+        text-align: center;
+      }
+      .score-circle {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        font-size: 36px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 10px;
+      }
+      .score-circle.high {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      }
+      .score-circle.medium {
+        background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+      }
+      .score-circle.low {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+      }
+      .grade-badge {
+        display: inline-block;
+        padding: 6px 20px;
+        border-radius: 20px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .grade-badge.high {
+        background: #d4edda;
+        color: #155724;
+      }
+      .grade-badge.medium {
+        background: #fff3cd;
+        color: #856404;
+      }
+      .grade-badge.low {
+        background: #f8d7da;
+        color: #721c24;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th, td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+      }
+      th {
+        background: #f8f9fa;
+        font-weight: 600;
+        color: #555;
+      }
+      tr:hover {
+        background: #f8f9fa;
+      }
+      tr.target-drug {
+        background: #e8f0fe;
+      }
+      tr.target-drug:hover {
+        background: #d4e2ff;
+      }
+      .cost-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .cost-bar-inner {
+        height: 20px;
+        background: #667eea;
+        border-radius: 10px;
+        transition: width 0.3s;
+      }
+      .cost-value {
+        min-width: 80px;
+        text-align: right;
+      }
+      .conflict-list {
+        list-style: none;
+      }
+      .conflict-item {
+        padding: 12px 15px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        border-left: 4px solid;
+      }
+      .conflict-item.high {
+        background: #fff5f5;
+        border-color: #dc3545;
+      }
+      .conflict-item.medium {
+        background: #fffbf0;
+        border-color: #ffc107;
+      }
+      .conflict-item.low {
+        background: #f8f9fa;
+        border-color: #17a2b8;
+      }
+      .conflict-item .conflict-type {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .conflict-item.high .conflict-type { color: #dc3545; }
+      .conflict-item.medium .conflict-type { color: #856404; }
+      .conflict-item.low .conflict-type { color: #17a2b8; }
+      .conflict-item .conflict-desc {
+        color: #333;
+        margin-bottom: 4px;
+      }
+      .conflict-item .conflict-restriction {
+        font-size: 12px;
+        color: #666;
+      }
+      .conflict-item .conflict-suggestion {
+        margin-top: 6px;
+        font-size: 12px;
+        color: #555;
+        font-style: italic;
+      }
+      .llm-summary {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        line-height: 1.8;
+      }
+      .llm-summary h3 {
+        color: #667eea;
+        margin-bottom: 10px;
+      }
+      .llm-summary p {
+        margin-bottom: 8px;
+      }
+      .advantage-tag {
+        display: inline-block;
+        background: #d4edda;
+        color: #155724;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        margin-left: 5px;
+      }
+      .footer {
+        background: #f8f9fa;
+        padding: 15px 30px;
+        text-align: center;
+        color: #666;
+        font-size: 12px;
+      }
+      @media print {
+        body { background: #fff; padding: 0; }
+        .report-container { box-shadow: none; }
+      }
+    
+  </style>
+</head>
+<body>
+  <div class="report-container">
+    
+    <div class="header">
+      <h1>新药进院申请评估报告</h1>
+      <div class="drug-name">替格瑞洛</div>
+      <div class="drug-brand">商品名：倍林达 | 规格：90mg*56片</div>
+      <div class="meta">
+        申请人：张明华 | 科室：心内科 | 申请日期：2024-03-15<br>
+        评估时间：2026/4/13 17:31:12
+      </div>
+    </div>
+    
+    <div class="section score-section">
+      <div class="score-circle medium">48</div>
+      <div>可行性评分</div>
+      <div style="margin-top: 15px;">
+        <span class="grade-badge medium">谨慎考虑</span>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2 class="section-title">同类替代药品分析</h2>
+      <p>找到 1 种同类药品，主要替代品包括：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>通用名</th>
+            <th>商品名</th>
+            <th>规格</th>
+            <th>单价</th>
+            <th>医保分类</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+      <tr>
+        <td>硫酸氢氯吡格雷</td>
+        <td>波立维</td>
+        <td>75mg*7片</td>
+        <td>¥89.5</td>
+        <td>乙类</td>
+      </tr>
+    
+        </tbody>
+      </table>
+    </div>
+    
+      <div class="section">
+        <h2 class="section-title">费用比较分析</h2>
+        <p>暂无费用对比数据。</p>
+      </div>
+    
+    <div class="section">
+      <h2 class="section-title">医保限制评估</h2>
+      <p style="margin-bottom: 15px;"><span style="color: #dc3545;">⚠️ 3项高风险；</span><span style="color: #856404;">⚡ 1项中风险</span></p>
+      <ul class="conflict-list">
+        
+      <li class="conflict-item high">
+        <div class="conflict-type">高风险 · indication</div>
+        <div class="conflict-desc">药品可能涉及特殊抗感染适应症，需确认是否符合医保支付条件</div>
+        <div class="conflict-restriction">涉及限制：涉及"耐药"相关适应症</div>
+        <div class="conflict-suggestion">建议：提供细菌培养和药敏结果证明</div>
+      </li>
+    
+      <li class="conflict-item high">
+        <div class="conflict-type">高风险 · diagnosis</div>
+        <div class="conflict-desc">涉及心血管疾病适应症，需确认诊断依据完备性</div>
+        <div class="conflict-restriction">涉及限制：涉及"心梗"相关适应症</div>
+        <div class="conflict-suggestion">建议：提供心电图和心肌酶检查结果</div>
+      </li>
+    
+      <li class="conflict-item high">
+        <div class="conflict-type">高风险 · procedure_required</div>
+        <div class="conflict-desc">涉及心血管介入治疗，需确认手术记录或诊断</div>
+        <div class="conflict-restriction">涉及限制：涉及"pci"相关适应症</div>
+        <div class="conflict-suggestion">建议：提供PCI手术记录或相关诊断证明</div>
+      </li>
+    
+      <li class="conflict-item medium">
+        <div class="conflict-type">中风险 · keyword</div>
+        <div class="conflict-desc">药品本身存在限制条件：限急性冠脉综合征</div>
+        <div class="conflict-restriction">涉及限制：限急性冠脉综合征</div>
+        <div class="conflict-suggestion">建议：请确认申请理由是否与该限制条件匹配</div>
+      </li>
+    
+      </ul>
+    </div>
+    
+    <div class="section">
+      <h2 class="section-title">LLM评估摘要</h2>
+      <div class="llm-summary">
+        <h2>新药「替格瑞洛」（倍林达）进院申请评估</h2></p><p><p><strong>评估时间：</strong>2026/4/13 17:31:12</p><br><p><strong>申请人：</strong>张明华 | **科室**：心内科</p></p><p><h3>一、药品基本信息</h3><br><li>通用名：替格瑞洛</li><br><li>商品名：倍林达</li><br><li>规格：90mg*56片</li><br><li>厂家：阿斯利康制药有限公司</li><br><li>单价：¥328</li><br><li>ATC分类：B01AC24（抗血小板聚集药）</li><br><li>医保分类：乙类（报销比例：70%）</li></p><p><h3>二、同类替代药品分析</h3><br>找到 1 种同类药品，主要替代品包括：<br><li>1. **硫酸氢氯吡格雷**（波立维）- ¥89.5/75mg*7片</li></p><p><h3>三、费用比较分析</h3><br><p><strong>申请药品日均成本：</strong>¥0</p><br><p><strong>费用优势：</strong>无</p><br><p><strong>费用劣势：</strong>日均费用（¥23.43）比最便宜替代品（硫酸氢氯吡格雷，¥12.79）高出¥10.64（+83.2%）</p></p><p><h3>四、医保限制评估</h3><br>⚠️ **高风险冲突**（3项）：<br>  - 药品可能涉及特殊抗感染适应症，需确认是否符合医保支付条件 → 提供细菌培养和药敏结果证明<br>  - 涉及心血管疾病适应症，需确认诊断依据完备性 → 提供心电图和心肌酶检查结果<br>  - 涉及心血管介入治疗，需确认手术记录或诊断 → 提供PCI手术记录或相关诊断证明<br>⚡ **中风险提示**（1项）：<br>  - 药品本身存在限制条件：限急性冠脉综合征</p><p><h3>五、综合评估结论</h3><br><p><strong>可行性评分：</strong>48/100</p><br><p><strong>推荐等级：</strong>谨慎考虑</p></p><p><h3>六、建议</h3><br>建议补充以下材料后重新评估：<br><li>1. 补充与高风险医保冲突相关的临床证据</li><br><li>2. 说明费用高于同类替代品的合理性</li><br><li>3. 完善临床依据和申请理由说明</li>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+[
+  {
+    "id": "R001",
+    "drugKeywords": ["头孢", "头孢克肟", "头孢呋辛"],
+    "description": "第三代头孢菌素类药物需提供细菌培养和药敏结果方可医保支付",
+    "severity": "medium",
+    "conflictDetection": {
+      "type": "documentation_required",
+      "requiredDoc": "细菌培养及药敏报告"
+    }
+  },
+  {
+    "id": "R002",
+    "drugKeywords": ["氟喹诺酮", "左氧氟沙星", "莫西沙星", "氧氟沙星"],
+    "description": "氟喹诺酮类药物医保支付限经细菌培养证实的轻中度感染",
+    "severity": "medium",
+    "conflictDetection": {
+      "type": "diagnosis_required",
+      "requiredDiagnosis": ["细菌感染", "轻中度感染"]
+    }
+  },
+  {
+    "id": "R003",
+    "drugKeywords": ["碳青霉烯", "美罗培南", "亚胺培南"],
+    "description": "碳青霉烯类抗菌药物医保支付需满足多重耐药菌感染诊断",
+    "severity": "high",
+    "conflictDetection": {
+      "type": "condition_required",
+      "requiredCondition": "多重耐药菌感染"
+    }
+  },
+  {
+    "id": "R004",
+    "drugKeywords": ["替格瑞洛"],
+    "description": "替格瑞洛医保支付限急性冠脉综合征患者，需提供心电图和心肌酶检查结果",
+    "severity": "high",
+    "conflictDetection": {
+      "type": "diagnosis_and_doc_required",
+      "requiredDiagnosis": "急性冠脉综合征",
+      "requiredDocs": ["心电图", "心肌酶谱"]
+    }
+  },
+  {
+    "id": "R005",
+    "drugKeywords": ["阿托伐他汀", "瑞舒伐他汀", "辛伐他汀"],
+    "description": "他汀类药物医保支付需提供血脂检查报告，明确高脂血症诊断",
+    "severity": "low",
+    "conflictDetection": {
+      "type": "lab_result_required",
+      "requiredLab": "血脂检查",
+      "threshold": "总胆固醇或LDL-C超过正常上限"
+    }
+  },
+  {
+    "id": "R006",
+    "drugKeywords": ["DPP-4", "西格列汀", "利格列汀", "沙格列汀"],
+    "description": "DPP-4抑制剂医保支付需经口服降糖药或胰岛素治疗血糖控制不佳",
+    "severity": "medium",
+    "conflictDetection": {
+      "type": "treatment_history_required",
+      "requiredHistory": "经口服降糖药或胰岛素治疗"
+    }
+  },
+  {
+    "id": "R007",
+    "drugKeywords": ["SGLT-2", "达格列净", "恩格列净", "卡格列净"],
+    "description": "SGLT-2抑制剂医保支付限2型糖尿病伴心力衰竭或慢性肾脏疾病",
+    "severity": "high",
+    "conflictDetection": {
+      "type": "comorbidity_required",
+      "requiredComorbidity": ["心力衰竭", "慢性肾脏病"]
+    }
+  },
+  {
+    "id": "R008",
+    "drugKeywords": ["奥美拉唑", "泮托拉唑", "兰索拉唑", "埃索美拉唑"],
+    "description": "质子泵抑制剂医保支付限消化性溃疡、胃食管反流病及卓-艾综合征",
+    "severity": "low",
+    "conflictDetection": {
+      "type": "diagnosis_required",
+      "requiredDiagnosis": ["消化性溃疡", "胃食管反流病", "卓-艾综合征"]
+    }
+  },
+  {
+    "id": "R009",
+    "drugKeywords": ["氯吡格雷", "硫酸氢氯吡格雷"],
+    "description": "氯吡格雷医保支付限急性冠脉综合征和经皮冠状动脉介入治疗术后",
+    "severity": "high",
+    "conflictDetection": {
+      "type": "procedure_or_diagnosis_required",
+      "requiredDiagnosis": "急性冠脉综合征",
+      "requiredProcedure": "PCI术"
+    }
+  },
+  {
+    "id": "R010",
+    "drugKeywords": ["甘精胰岛素", "门冬胰岛素", "赖脯胰岛素"],
+    "description": "胰岛素类药物医保支付需提供血糖监测记录和糖化血红蛋白检查",
+    "severity": "medium",
+    "conflictDetection": {
+      "type": "lab_result_required",
+      "requiredLab": ["血糖监测记录", "糖化血红蛋白"]
+    }
+  },
+  {
+    "id": "R011",
+    "drugKeywords": ["大环内酯", "阿奇霉素", "克拉霉素", "红霉素"],
+    "description": "大环内酯类抗菌药物医保支付限社区获得性肺炎和幽门螺杆菌感染",
+    "severity": "medium",
+    "conflictDetection": {
+      "type": "diagnosis_required",
+      "requiredDiagnosis": ["社区获得性肺炎", "幽门螺杆菌感染"]
+    }
+  },
+  {
+    "id": "R012",
+    "drugKeywords": ["ACEI", "ARB", "贝那普利", "培哚普利", "坎地沙坦", "缬沙坦"],
+    "description": "ACEI/ARB类药物医保支付需提供血压监测记录和心功能评估",
+    "severity": "low",
+    "conflictDetection": {
+      "type": "documentation_required",
+      "requiredDoc": ["血压监测记录", "心功能评估"]
+    }
+  }
+]
